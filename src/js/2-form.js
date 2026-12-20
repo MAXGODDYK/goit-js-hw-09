@@ -1,13 +1,13 @@
 const STORAGE_KEY = 'feedback-form-state';
 const form = document.querySelector('.feedback-form');
-const formState = { email: '', message: '' };
+const formData = { email: '', message: '' };
 
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-  for (const name of Object.keys(formState)) {
+  for (const name of Object.keys(formData)) {
     if (typeof saved?.[name] === 'string') {
-      formState[name] = saved[name].trim();
-      form.elements[name].value = formState[name];
+      formData[name] = saved[name].trim();
+      form.elements[name].value = formData[name];
     }
   }
 } catch {
@@ -18,9 +18,9 @@ form.addEventListener('input', event => {
   const { name, value } = event.target;
   if (name !== 'email' && name !== 'message') return;
 
-  formState[name] = value.trim();
+  formData[name] = value.trim();
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(formState));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
   } catch {
     // Keep the in-memory state when the browser disables storage.
   }
@@ -29,20 +29,20 @@ form.addEventListener('input', event => {
 form.addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(form);
-  formState.email = String(data.get('email') ?? '').trim();
-  formState.message = String(data.get('message') ?? '').trim();
+  formData.email = String(data.get('email') ?? '').trim();
+  formData.message = String(data.get('message') ?? '').trim();
 
-  if (!formState.email || !formState.message) {
+  if (!formData.email || !formData.message) {
     alert('Fill please all fields');
     return;
   }
 
-  console.log({ ...formState });
+  console.log({ ...formData });
   try {
     localStorage.removeItem(STORAGE_KEY);
   } catch {
     // Reset form state even when storage is unavailable.
   }
-  Object.assign(formState, { email: '', message: '' });
+  Object.assign(formData, { email: '', message: '' });
   form.reset();
 });
