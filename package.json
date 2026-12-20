@@ -1,5 +1,5 @@
 {
-  "name": "goit-js-hw-template",
+  "name": "goit-js-hw-09",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -16,5 +16,8 @@
     "postcss-sort-media-queries": "^6.7.1",
     "prettier": "^3.4.2",
     "vite": "^8.3.2"
+  },
+  "dependencies": {
+    "glightbox": "^3.3.1"
   }
 }
