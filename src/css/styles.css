@@ -1,10 +1,127 @@
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  color: #2e2f42;
+  background: #fff;
+  font:
+    400 1rem/1.5 Montserrat,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.page {
+  width: min(100% - 48px, 1128px);
+  margin: 24px auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+a {
+  color: #344ad2;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #344ad2;
+  outline-offset: 3px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gallery-link {
+  display: block;
+}
+
+.gallery-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 5;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.gallery-link:hover .gallery-image {
+  transform: scale(1.035);
+}
+
+.feedback-form {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 360px);
+}
+
+.feedback-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  border: 1px solid #808080;
+  border-radius: 4px;
+  padding: 8px 16px;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.feedback-form input {
+  min-height: 40px;
+}
+
+.feedback-form textarea {
+  height: 80px;
+  resize: vertical;
+}
+
+.feedback-form input:hover,
+.feedback-form textarea:hover {
+  border-color: #2e2f42;
+}
+
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+  border-color: #4e75ff;
+  outline: 1px solid #4e75ff;
+}
+
+.feedback-form button {
+  justify-self: start;
+  margin-top: 8px;
+  padding: 8px 16px;
+  min-width: 95px;
+  color: #fff;
+  background: #4e75ff;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+}
+
+.feedback-form button:hover {
+  background: #6c8cff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-image {
+    transition: none;
+  }
 }
